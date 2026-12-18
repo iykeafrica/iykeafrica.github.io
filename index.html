@@ -1,247 +1,312 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Ikechi's Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="CSS/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ikechi Ucheagwu — Backend Engineer, Fintech & Lending Systems</title>
+<meta name="description" content="Ikechi Ucheagwu is a Java / Spring Boot backend engineer in Edmonton, Alberta, building lending, payments and credit systems for fintech companies.">
+<meta property="og:title" content="Ikechi Ucheagwu — Backend Engineer">
+<meta property="og:description" content="Java / Spring Boot backend engineer building lending, payments and credit systems.">
+<meta property="og:url" content="https://ikechi.dev">
+<meta name="theme-color" content="#0f1a14">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f1a14'/><text x='50%' y='56%' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-size='34' font-weight='700' fill='%23c8f169'>i.</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f4ee; --paper:#fffdf8; --ink:#14201a; --muted:#5d6a62; --line:#e2ddd0;
+    --deep:#0f1a14; --lime:#c8f169; --green:#2f7a4f; --amber:#b8741a;
+    --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(246,244,238,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font:600 15px var(--mono);text-decoration:none;letter-spacing:-.02em}
+  .logo span{color:var(--green)}
+  nav ul{display:flex;gap:28px;list-style:none;font-size:14px}
+  nav ul a{text-decoration:none;color:var(--muted)}
+  nav ul a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font:500 14px var(--sans);text-decoration:none;border:1px solid var(--ink);transition:transform .15s,background .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-dark{background:var(--ink);color:var(--paper)}
+  .btn-ghost{background:transparent}
+  nav .btn{padding:8px 14px}
+
+  /* hero */
+  .hero{padding:88px 0 72px;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  .status{display:inline-flex;align-items:center;gap:8px;font:500 13px var(--mono);color:var(--green);background:#e7f2df;border:1px solid #cfe5c0;padding:6px 12px;border-radius:99px;margin-bottom:28px}
+  .status i{width:8px;height:8px;border-radius:50%;background:#3fa65f;box-shadow:0 0 0 4px rgba(63,166,95,.18);animation:pulse 2s infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(63,166,95,.05)}}
+  h1{font:600 clamp(40px,6vw,64px)/1.04 var(--serif);letter-spacing:-.025em;margin-bottom:24px}
+  h1 em{font-style:italic;color:var(--green)}
+  .lede{font-size:19px;color:var(--muted);max-width:34em;margin-bottom:32px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+
+  .terminal{background:var(--deep);color:#d9e4dc;border-radius:16px;font:13.5px/1.75 var(--mono);box-shadow:0 30px 60px -30px rgba(15,26,20,.55);overflow:hidden}
+  .terminal .bar{display:flex;gap:7px;padding:14px 16px;border-bottom:1px solid #1f2d25}
+  .terminal .bar b{width:11px;height:11px;border-radius:50%;background:#2c3b33}
+  .terminal pre{padding:20px 22px 24px;white-space:pre-wrap}
+  .k{color:#8fb3a0}.s{color:var(--lime)}.n{color:#f0b46a}.c{color:#5f7568}.m{color:#fff;font-weight:500}
+
+  /* sections */
+  section{padding:80px 0;border-top:1px solid var(--line)}
+  .eyebrow{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
+  h2{font:600 clamp(28px,4vw,40px)/1.15 var(--serif);letter-spacing:-.02em;margin-bottom:20px;max-width:20em}
+  .intro{color:var(--muted);font-size:17px;max-width:40em}
+
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+  .about p+p{margin-top:16px}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;align-self:start}
+  .facts div{background:var(--paper);padding:22px}
+  .facts strong{display:block;font:600 28px var(--serif);letter-spacing:-.02em}
+  .facts span{font-size:13.5px;color:var(--muted)}
+
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;transition:border-color .2s,transform .2s}
+  .card:hover{border-color:#c9c2b0;transform:translateY(-2px)}
+  .card .ic{font:500 13px var(--mono);color:var(--green);margin-bottom:14px}
+  .card h3{font:600 18px var(--sans);margin-bottom:8px;letter-spacing:-.01em}
+  .card p{color:var(--muted);font-size:15px}
+
+  /* timeline */
+  .timeline{margin-top:40px;border-left:2px solid var(--line);margin-left:6px}
+  .job{position:relative;padding:0 0 40px 32px}
+  .job:last-child{padding-bottom:0}
+  .job::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--green)}
+  .job.now::before{background:var(--green)}
+  .job header{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
+  .job h3{font:600 19px var(--sans);letter-spacing:-.01em}
+  .job h3 small{font-weight:400;color:var(--muted)}
+  .job time{font:13px var(--mono);color:var(--muted)}
+  .job ul{margin:12px 0 0 18px;color:var(--muted)}
+  .job li{margin:4px 0}
+
+  .stack{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+  .stack span{font:13.5px var(--mono);background:var(--paper);border:1px solid var(--line);padding:7px 13px;border-radius:8px}
+  .stack span.hl{background:var(--deep);color:var(--lime);border-color:var(--deep)}
+
+  .building{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:40px}
+  .proj{display:flex;gap:18px;background:var(--paper);border:1px dashed #cdc6b4;border-radius:14px;padding:24px}
+  .proj.done{border-style:solid}
+  .proj .tag.live{color:var(--green);background:#e7f2df}
+  .proj .tag{flex:none;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--amber);background:#fbf0de;border-radius:6px;padding:4px 8px;height:fit-content}
+  .proj h3{font:600 17px var(--sans);margin-bottom:4px}
+  .proj p{color:var(--muted);font-size:15px}
+  .plink{display:inline-block;margin-top:10px;font:500 13px var(--mono);color:var(--green);text-decoration:none}
+  .plink:hover{text-decoration:underline}
+  .plinks{display:flex;gap:18px;flex-wrap:wrap}
+
+  /* contact */
+  .contact{background:var(--deep);color:#e9efe9;border-radius:22px;padding:64px 56px;margin:80px 0;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end}
+  .contact .eyebrow{color:var(--lime)}
+  .contact h2{color:#fff}
+  .contact p{color:#a9b8ae;max-width:32em}
+  .links{display:flex;flex-direction:column;gap:10px}
+  .links a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;font:14.5px var(--mono);padding:14px 18px;border:1px solid #2a3a31;border-radius:10px;transition:border-color .2s,background .2s}
+  .links a:hover{border-color:var(--lime);background:#15241b}
+  .links a span:last-child{color:var(--lime)}
+  .contact{align-items:start}
+  .cform{display:flex;flex-direction:column;gap:14px}
+  .cform label{display:flex;flex-direction:column;gap:6px;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#a9b8ae}
+  .cform input,.cform textarea{font:15px var(--sans);color:#fff;background:#15241b;border:1px solid #2a3a31;border-radius:10px;padding:12px 14px;text-transform:none;letter-spacing:0;resize:vertical}
+  .cform input:focus,.cform textarea:focus{outline:none;border-color:var(--lime)}
+  .cform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .csend{background:var(--lime);color:var(--deep);border-color:var(--lime);justify-content:center;font-weight:600;cursor:pointer}
+  .csend:disabled{opacity:.6;cursor:default;transform:none}
+  .cstatus{font:14px var(--sans);min-height:1.4em;margin:0}
+  .cstatus.ok{color:var(--lime)} .cstatus.err{color:#ffb4a8}
+
+  footer{padding:0 0 48px;color:var(--muted);font-size:13.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer code{font-family:var(--mono)}
+
+  @media (max-width:860px){
+    nav ul{display:none}
+    .hero,.about,.contact{grid-template-columns:1fr}
+    .hero{padding-top:56px}
+    .grid3,.building{grid-template-columns:1fr}
+    .contact{padding:44px 28px}
+  }
+</style>
 </head>
 <body>
 
-    <div class="container">
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">ikechi<span>.dev</span></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#building">Projects</a></li>
+    </ul>
+    <a href="mailto:hello@ikechi.dev" class="btn btn-dark">Get in touch</a>
+  </div>
+</nav>
 
-        <div class="top-wrapper">
-            <div class="left-side">
-                <div class="name">
-                   IKECHI UCHEAGWU
-                </div>
+<main class="wrap">
 
-                <div class="below-name">
-                    <div class="address">
-                        Obajana Kogi, Nigeria
-                    </div>
-                    <div class="phone">
-                        <br>
-                    </div>
-                    <div class="hyperlink">
-                        <a href="mailto: ikechi@hotmail.com">ikechi@hotmail.com</a>
-                    </div>
-                    <div class="hyperlink">
-                        <a href="https://github.com/ikechiU?tab=repositories">https://github.com/ikechiU</a>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="right-side">
-                <div class="profile-img">
-                    <img src="https://res.cloudinary.com/iykeafrica/image/upload/v1566515353/Capture_rkkq3b.jpg" alt="">    
-                </div>
-            </div>
-
-        </div>
-
-
-        <div class="cv-container">
-    
-            <div class="row">
-                <div class="column left">
-
-                    <div class="left-section">
-                        <div class="technical-skills-header">
-                            TECHNICAL SKILLS
-                        </div>
-        
-                        <div class="technical-skill">
-                            <ul>
-                                <li>Java Spring</li>
-                                <li>Kotlin</li>
-                                <li>SQL (PostgreSQL, MySQL)</li>
-                                <li>REST APIs</li>
-                                <li>GIT</li>
-                                <li>Activity and Fragments</li>
-                                <li>Room persistence library</li>
-                                <li>Pagination</li>
-                                <li>Work Manager</li>
-                                <li>Services and Broadcast receivers</li>
-                                <li>MVVM architectural pattern</li>
-                                <li>MVI architectural pattern</li>
-                                <li>Jetpack Compose</li>
-                            </ul> 
-                        </div>
-
-                        <div class="technical-skills-header">
-                            COMMUNITY ACTIVITY
-                        </div>
-
-                        <div class="technical-skill">
-                            <ul>
-                                <li>Google Africa Developer Scholarship (2020 & 2021)</li>
-                                <li>Codecademy Abuja (2020)</li>
-                            </ul> 
-                        </div>
-
-                        
-                        <div class="technical-skills-header">
-                            HOBBIES
-                        </div>
-                        <div class="technical-skill">
-                            <ul>
-                                <li>Surfing the net for new technologies</li>
-                                <li>Watching and playing football</li>
-                            </ul> 
-                        </div>
-
-                        <div class="technical-skills-header">
-                            REFEREES
-                        </div>
-                        <div class="technical-skill">
-                            <ul>
-                                <li>Upon request</li>
-                            </ul> 
-                        </div>
-
-                    </div>
-    
-                </div>
-    
-                <div class="column right">
-                    <div class="right-section">
-                        <div class="profile-header">
-                            <b>PROFILE</b>
-                        </div>
-        
-                        <div class="profile", style="margin-top: 5px;">
-                            Creative android developer with experience in developing apps with rich UI functionalities. I’ve built some
-                            personal projects as a way to improve my skills and I’m looking for a role where I can grow and continue
-                            to learn from other experienced team members.
-
-                            <hr class="underline">
-                        </div>
-
-                        <div class="profile-header">
-                            <b>RELEVANT EXPERIENCE</b>
-                        
-                        </div>
-
-                        <div class="period">
-                            Self-Taught Programmer (Java, Kotlin, SQL, GIT and Android Development)&nbsp;&nbsp; April 2020 – Present
-                        </div>
-                        <div class="profile">
-                            <ul>
-                                <li>Developed a shift schedule app modelled for workers in the Dangote Industry. It is available for
-                                    download on Google play store. 
-                                    <a href="https://play.google.com/store/apps/details?id=com.i_africa.shiftcalenderobajana">ShiftScheduleApp</a> 
-                                    with over 100 users.</li>
-                                <li>Built a <a href="https://github.com/ikechiU/InstrumentationSensors-android">sensors app</a> 
-                                    that allows users to fetch instrumentation sensors from a 
-                                    <a href="https://github.com/ikechiU/Instrumentation-Sensors">REST API</a> (which I
-                                    also built), caches the result in a local database (Room Database) using MVVM architecture.
-                                    </li>
-                                <li>Created a responsive web app 
-                                    (<a href="https://github.com/ikechiU/sampleschool">sample school with students and teachers</a>) 
-                                    using Java Spring, with
-                                    authentication and authorization, roles and authorities as well as Amazon SES for email verification
-                                    and password reset request.</li>
-                                <li>Designed a 
-                                    <a href="https://github.com/ikechiU/PoultryApp">poultry app</a> 
-                                    that allow users to record daily inventories and account reports using
-                                    Jetpack compose.
-                                    </li>
-                            </ul> 
-
-                            <hr class="underline">
-                        </div>
-
-                        <div class="profile-header">
-                            <b>EDUCATION</b>
-                        </div>
-
-                        <div class="period">
-                            B.Eng.(Second Class Upper Division), Electronic and Computer Engineering. &nbsp;&nbsp; August, 2012
-                        </div>
-
-                        <div class="period">
-                            <b>Nnamdi Azikiwe University Awka, Nigeria</b>
-                        </div>
-        
-                        <div class="profile">
-                            <hr class="underline">
-                        </div>
-
-                        <div class="profile-header">
-                            <b>PROFESSIONAL AFFILIATION</b>
-                        </div>
-
-                        <div class="period">
-                            Member International Association of Engineers (IAENG)&nbsp;&nbsp; January 2017 – Present
-                        </div>
-        
-                        <div class="profile">
-                            <hr class="underline">
-                        </div>
-
-                        <div class="profile-header">
-                            <b>WORK EXPERIENCE</b>
-                        </div>
-                        <div class="period">
-                           Shift Instrumentation Engineer.&nbsp;&nbsp; April 2015 – Present 
-                        </div>
-                        <div class="company"><b>Dangote Cement Obajana, Kogi State</b></div>
-                        <div class="profile">
-                            <ul>
-                                <li>Oversaw production and maintenance operation of all field instruments across plant (3 & 4) 
-                                    sections (Mix-storage, Raw-mill, Kiln and Cement-mill) effectively reducing downtime.</li>
-                                <li>Supervised a team of junior engineers and technicians providing technical support to solving 
-                                    complex problems.</li>
-                                <li>Trained new recruits to understand troubleshooting concepts from field to I/O panels improving 
-                                    their overall performance at the shortest period.</li>
-                                <li>Coordinated the best control inventory resulting in appropriate stock (field instruments) supply.</li>
-                            </ul> 
-                        </div>
-
-                        <div class="period">Intern SCCM Consultant.&nbsp;&nbsp;September 2013 – February 2014 </div>
-                        <div class="company"><b>Numeric Technologies Limited, Lagos (National Youth Service Corps)</b></div>
-                        <div class="profile">
-                             <ul>
-                                 <li>Provided IT security as well as technical assistance for organizations with system centre 
-                                    configuration manager 2012 (SCCM), ensuring end-to-end visibility across the software purchase, 
-                                    deployment, usage and compliance cycle.</li>
-                             </ul> 
-                        </div>
-                        <div class="profile">
-                            <hr class="underline">
-                        </div>
-
-                        <div class="profile-header">
-                            <b>EXTRA-CURRICULAR AND SERVICE ACTIVITY</b>
-                        </div>
-                        <div class="period", style="margin-left: 20px;">
-                        Team Lead Dangote Academy (GETS Batch 3)&nbsp;&nbsp; February 2014 – March 2015
-                        </div>
-                        <div class="company", style="margin-left: 20px;"><b>Dangote Industry Limited Graduate Trainee Scheme</b></div>
-
-                        <br>
-
-                        <div class="period", style="margin-left: 20px;">Student Course Representative. &nbsp;&nbsp;  April 2010 – August 2012
-                        </div>
-                        <div class="company", style="margin-left: 20px;"><b>Department of Electronic and Computer Engineering Nnamdi Azikiwe 
-                            University Awka, Nigeria</b></div>
-
-                        <br>
-
-                    </div>
-                </div>
-    
-            </div>
-    
-        </div>
-
+  <header class="hero">
+    <div>
+      <h1>I build the backend systems that <em>move money</em> reliably.</h1>
+      <p class="lede">I'm Ikechi Ucheagwu, a Java &amp; Spring Boot backend engineer based in Edmonton, Canada. I design and ship lending, payments and credit systems for fintech companies, from loan engines and payment integrations to the servers they run on.</p>
+      <div class="cta">
+        <a href="mailto:hello@ikechi.dev" class="btn btn-dark">hello@ikechi.dev →</a>
+        <a href="#experience" class="btn btn-ghost">See my experience</a>
+      </div>
     </div>
 
+    <div class="terminal" aria-hidden="true">
+      <div class="bar"><b></b><b></b><b></b></div>
+<pre><span class="c">$ curl https://api.ikechi.dev/v1/me</span>
+
+{
+  <span class="k">"name"</span>: <span class="s">"Ikechi Ucheagwu"</span>,
+  <span class="k">"role"</span>: <span class="s">"Backend Engineer"</span>,
+  <span class="k">"location"</span>: <span class="s">"Edmonton, AB 🇨🇦"</span>,
+  <span class="k">"stack"</span>: [<span class="s">"Java"</span>, <span class="s">"Spring Boot"</span>,
+            <span class="s">"PostgreSQL"</span>, <span class="s">"Docker"</span>],
+  <span class="k">"focus"</span>: <span class="s">"lending · payments · credit"</span>,
+  <span class="k">"years_building_software"</span>: <span class="n">6</span>,
+  <span class="k">"github"</span>: <span class="s">"ikechiU"</span>
+}
+<span class="m">200 OK</span> <span class="c">· 12ms</span></pre>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="about">
+      <div>
+        <p class="eyebrow">About</p>
+        <h2>A backend engineer who builds systems that move money correctly.</h2>
+      </div>
+      <div>
+        <p>I'm a Java and Spring Boot engineer focused on fintech. Over the last few years I've built payment, identity and lending software for three companies, starting out as an Android developer and moving deeper into the backend.</p>
+        <p>Today I'm a founding engineer at a fintech lending company, where I build the systems that originate, underwrite, collect and report on loans. I care about correct numbers, clear APIs and servers that page you <em>before</em> customers notice.</p>
+      </div>
+    </div>
+    <div class="facts" style="margin-top:48px">
+      <div><strong>6+ yrs</strong><span>Building software, Android to backend</span></div>
+      <div><strong>3</strong><span>Fintech &amp; identity companies shipped for</span></div>
+      <div><strong>2</strong><span>Products live, with three more in the build pipeline</span></div>
+      <div><strong>B.Eng</strong><span>Electronic &amp; Computer Engineering</span></div>
+    </div>
+  </section>
+
+  <section id="services">
+    <p class="eyebrow">What I can do for you</p>
+    <h2>Backend work, end to end.</h2>
+    <p class="intro">Whether you need a new service built, a payment provider integrated, or an existing app deployed properly, I take it from design to production.</p>
+    <div class="grid3">
+      <div class="card"><div class="ic">01 / lending</div><h3>Loan &amp; credit systems</h3><p>Loan origination, underwriting rules, repayment schedules, interest accrual and portfolio-at-risk reporting.</p></div>
+      <div class="card"><div class="ic">02 / payments</div><h3>Payment integrations</h3><p>Direct debit, payment gateways, signed webhooks, retries and reconciliation that keep the ledger honest.</p></div>
+      <div class="card"><div class="ic">03 / apis</div><h3>REST APIs &amp; microservices</h3><p>Clean, documented Spring Boot APIs with OpenAPI docs, tests, and partner-facing integration guides.</p></div>
+      <div class="card"><div class="ic">04 / data</div><h3>Third-party data integrations</h3><p>Credit bureau, KYC and banking-data APIs wired into your decision flows safely and reliably.</p></div>
+      <div class="card"><div class="ic">05 / infra</div><h3>Deployment &amp; DevOps</h3><p>Docker, Nginx, HTTPS, CI/CD and automated backups on Linux servers. Your app, live and maintained.</p></div>
+      <div class="card"><div class="ic">06 / observability</div><h3>Monitoring &amp; logging</h3><p>Grafana and Loki dashboards, health checks and alerts so problems surface before your users find them.</p></div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <p class="eyebrow">Experience</p>
+    <h2>Where I've built.</h2>
+    <div class="timeline">
+      <article class="job now">
+        <header><h3>Founding Engineer <small>· Molta Africa</small></h3><time>May 2025 — Present</time></header>
+        <ul>
+          <li>Lead technical work for a fintech lending platform, from the core loan system to internal tools.</li>
+          <li>Built direct-debit repayment and credit-bureau integrations, and a partner API for lead submission and commission tracking.</li>
+          <li>Built portfolio-at-risk reporting and work on an automated SME underwriting engine.</li>
+          <li>Run the production infrastructure: Docker services behind Nginx, automated backups, health checks, and a Grafana/Loki logging stack.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <header><h3>Software Engineer <small>· Seamfix</small></h3><time>Jul 2024 — Apr 2025</time></header>
+        <ul><li>Backend engineering on identity and verification products.</li></ul>
+      </article>
+      <article class="job">
+        <header><h3>Java Software Engineer <small>· ImaliPay</small></h3><time>Mar 2023 — Apr 2024</time></header>
+        <ul><li>Built Java services for a fintech platform serving gig and informal workers.</li></ul>
+      </article>
+      <article class="job">
+        <header><h3>Freelance Android Developer</h3><time>2019 — 2023</time></header>
+        <ul><li>Designed and shipped Android apps for clients and personal use, including budgeting and shift-scheduling apps.</li></ul>
+      </article>
+    </div>
+
+    <div class="stack">
+      <span class="hl">Java</span><span class="hl">Spring Boot</span><span class="hl">PostgreSQL</span>
+      <span>REST APIs</span><span>Microservices</span><span>Docker</span><span>Nginx</span><span>Linux</span>
+      <span>MongoDB</span><span>Apache Fineract / Mifos</span><span>Grafana</span><span>Loki</span>
+      <span>CI/CD</span><span>React</span><span>Android</span><span>ETL</span>
+    </div>
+  </section>
+
+  <section id="building">
+    <p class="eyebrow">Projects</p>
+    <h2>Shipped and in the build pipeline.</h2>
+    <p class="intro">Java and Spring Boot projects, each live on its own subdomain of ikechi.dev. The demos come with API docs and public source code, and ship through the same automated pipeline.</p>
+    <div class="building">
+      <div class="proj done"><span class="tag live">Live</span><div><h3>LendFlow</h3><p>Loan origination &amp; servicing platform: online applications, maker-checker approvals with credit checks, flat and reducing-balance schedules with APR, Stripe repayments, early payoff, collections and portfolio-at-risk analytics. Includes a time machine that fast-forwards a year-old loan book. Tested end to end in CI, with error tracking and uptime checks in production.</p><div class="plinks"><a class="plink" href="https://lendflow.ikechi.dev" target="_blank" rel="noopener">Live demo ↗</a><a class="plink" href="https://github.com/ikechiU/lendflow" target="_blank" rel="noopener">Source on GitHub ↗</a></div></div></div>
+      <div class="proj done"><span class="tag live">Live</span><div><h3>NGX Research</h3><p>Market data and research for the Nigerian Exchange. Collects NGX's daily price lists and company filings on a schedule, and turns them into a free public page: index levels, prices and trading for every listed stock, and the text of each company's latest results and dividend notices. Behind a private sign-in, Claude researches the market and writes a weekly report checked against a strict schema.</p><a class="plink" href="https://ngx.ikechi.dev" target="_blank" rel="noopener">Public page ↗</a></div></div>
+      <div class="proj"><span class="tag">Next</span><div><h3>LaunchKit</h3><p>Multi-tenant SaaS starter: organizations, team invites, role-based access, plan limits and Stripe subscriptions with verified, idempotent webhooks.</p></div></div>
+      <div class="proj"><span class="tag">Planned</span><div><h3>Statement IQ</h3><p>AI bank-statement analysis: transaction categorization, income and spending insights, risk flags, and an explainable affordability score.</p></div></div>
+      <div class="proj"><span class="tag">Planned</span><div><h3>BookWell</h3><p>Appointment booking for clinics and service businesses: real-time availability, double-booking prevention, email reminders and a staff calendar.</p></div></div>
+    </div>
+  </section>
+
+  <div class="contact" id="contact">
+    <div>
+      <p class="eyebrow">Let's work together</p>
+      <h2>Have a backend to build or fix?</h2>
+      <p>Tell me what you're working on. Send a message with the form, or reach me directly. I usually reply within a day, and I work across North American and West African time zones.</p>
+      <div class="links" style="margin-top:28px">
+        <a href="mailto:hello@ikechi.dev"><span>hello@ikechi.dev</span><span>→</span></a>
+        <a href="https://www.linkedin.com/in/ikechiucheagwu" target="_blank" rel="noopener"><span>LinkedIn</span><span>↗</span></a>
+        <a href="https://github.com/ikechiU" target="_blank" rel="noopener"><span>GitHub · ikechiU</span><span>↗</span></a>
+      </div>
+    </div>
+    <form class="cform" id="cform" novalidate>
+      <label>Name<input name="name" required maxlength="100" autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+      <label>Message<textarea name="message" required minlength="10" maxlength="5000" rows="6" placeholder="What are you building, and what do you need help with?"></textarea></label>
+      <label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off"></label>
+      <input type="hidden" name="t" id="cform-t">
+      <button type="submit" class="btn csend">Send message →</button>
+      <p class="cstatus" id="cstatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <footer>
+    <span>© <span id="y">2026</span> Ikechi Ucheagwu · Edmonton, Alberta</span>
+    <code>Built by hand. Served from ikechi.dev.</code>
+  </footer>
+</main>
+
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+(function(){
+  var f=document.getElementById('cform'),st=document.getElementById('cstatus'),b=f.querySelector('button');
+  document.getElementById('cform-t').value=Date.now();
+  f.addEventListener('submit',async function(e){
+    e.preventDefault();
+    if(!f.checkValidity()){st.className='cstatus err';st.textContent='Please add your name, a valid email and a message of at least 10 characters.';return;}
+    b.disabled=true;st.className='cstatus';st.textContent='Sending…';
+    try{
+      var r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
+      var d=await r.json().catch(function(){return {};});
+      if(r.ok){f.reset();document.getElementById('cform-t').value=Date.now();st.className='cstatus ok';st.textContent='Thanks! Your message is on its way. I\'ll reply by email soon.';}
+      else{st.className='cstatus err';st.textContent=d.error||'Something went wrong. Please email hello@ikechi.dev instead.';}
+    }catch(err){st.className='cstatus err';st.textContent='Network error. Please email hello@ikechi.dev instead.';}
+    b.disabled=false;
+  });
+})();
+</script>
 </body>
-    
-    <footer><a href="shift_schedule_ocp_app_privacy.html">Privacy</a></footer>
 </html>
